@@ -1,9 +1,9 @@
-export module limeta:types;
+export module limediameta:types;
 export import rstd;
 
 using namespace rstd::prelude;
 
-export namespace limeta
+export namespace limediameta
 {
 using rstd::alloc::SharedAllocator;
 using Bytes = ::alloc::vec::Vec<u8, SharedAllocator>;
@@ -25,9 +25,9 @@ enum class Error
 
 template<typename T>
 using MetaResult = Result<T, Error>;
-} // namespace limeta
+} // namespace limediameta
 
-namespace limeta
+namespace limediameta
 {
 using namespace rstd::literals;
 auto reserve_error(::alloc::collections::TryReserveError cause) noexcept -> Error {
@@ -47,4 +47,4 @@ auto read_u32(slice<u8> bytes, usize offset, ByteOrder order) noexcept -> u32 {
     return order == ByteOrder::Little ? u32::from_le_bytes(value) : u32::from_be_bytes(value);
 }
 
-} // namespace limeta
+} // namespace limediameta

@@ -1,6 +1,6 @@
 module;
 #include <rstd/macro.hpp>
-module limeta;
+module limediameta;
 
 import :types;
 import :exif;
@@ -8,7 +8,7 @@ import :exif;
 using namespace rstd::prelude;
 using namespace rstd::literals;
 
-namespace limeta
+namespace limediameta
 {
 auto type_width(Type type) noexcept -> usize {
     switch (type) {
@@ -246,4 +246,4 @@ auto Exif::from_bytes(Bytes tiff, Limits limits) -> MetaResult<Exif> {
     rstd_try(result.read_index(limits));
     return Ok(rstd::move(result));
 }
-} // namespace limeta
+} // namespace limediameta

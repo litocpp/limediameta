@@ -1,10 +1,10 @@
-export module limeta:gain_map;
+export module limediameta:gain_map;
 
 import :types;
 
 using namespace rstd::prelude;
 
-export namespace limeta
+export namespace limediameta
 {
 template<typename N>
     requires(rstd::mtp::same_as<N, u32> || rstd::mtp::same_as<N, i32>)
@@ -32,4 +32,4 @@ struct GainMapMetadata {
     auto        serialize(usize max_output_bytes = usize::MAX, SharedAllocator allocator = {}) const
         -> MetaResult<Bytes>;
 };
-} // namespace limeta
+} // namespace limediameta

@@ -1,9 +1,9 @@
-export module limeta:exif;
+export module limediameta:exif;
 import :types;
 
 using namespace rstd::prelude;
 
-export namespace limeta
+export namespace limediameta
 {
 enum class Type : rstd::uint16_t
 {
@@ -188,10 +188,10 @@ public:
                        usize           max_output_bytes = usize::MAX,
                        SharedAllocator allocator        = {}) const -> MetaResult<Bytes>;
 };
-} // namespace limeta
+} // namespace limediameta
 
-namespace limeta
+namespace limediameta
 {
 auto type_width(Type type) noexcept -> usize;
 auto directory_link(u16 tag) noexcept -> Option<DirectoryKind>;
-} // namespace limeta
+} // namespace limediameta

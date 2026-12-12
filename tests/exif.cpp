@@ -1,17 +1,17 @@
 #include <rstd/test/gtest.hpp>
-import limeta;
+import limediameta;
 
 using namespace rstd::prelude;
 using namespace rstd::literals;
 
 namespace
 {
-using limeta::ByteOrder;
-using limeta::DirectoryKind;
-using limeta::Error;
-using limeta::Exif;
-using limeta::Tag;
-using limeta::Type;
+using limediameta::ByteOrder;
+using limediameta::DirectoryKind;
+using limediameta::Error;
+using limediameta::Exif;
+using limediameta::Tag;
+using limediameta::Type;
 
 constexpr auto big = "MM\0\x2a\0\0\0\x08\0\x02"
                      "\x01\x12\0\x03\0\0\0\x01\0\x02\xaa\x55"
@@ -36,8 +36,8 @@ constexpr auto tree = "II\x2a\0\x08\0\0\0\x05\0"
                       "\x9e\0\0\0\xb0\0\0\0"
                       "MakerRAW"_bytes;
 
-auto modified(usize index, u8 value) -> limeta::MetaResult<Exif> {
-    limeta::Bytes bytes;
+auto modified(usize index, u8 value) -> limediameta::MetaResult<Exif> {
+    limediameta::Bytes bytes;
     bytes.extend_from_slice(tree);
     bytes[index] = value;
     return Exif::from_bytes(rstd::move(bytes));
@@ -106,10 +106,11 @@ TEST(Exif, EnforcesAggregateBudgetsAndKeepsMovedStorageAlive) {
                 Error::LimitExceeded);
     EXPECT_TRUE(Exif::parse(tree, { .max_directories = 7_usize, .max_entries = 12_usize }).is_ok());
     auto tiny = rstd::alloc::BudgetAllocator<>::try_make(1_usize).unwrap();
-    EXPECT_TRUE(Exif::parse(tree, {}, limeta::SharedAllocator::make(tiny.clone())).unwrap_err() ==
-                Error::Allocation);
+    EXPECT_TRUE(
+        Exif::parse(tree, {}, limediameta::SharedAllocator::make(tiny.clone())).unwrap_err() ==
+        Error::Allocation);
     EXPECT_EQ(tiny.statistics().live_bytes, 0_usize);
-    limeta::Bytes bytes;
+    limediameta::Bytes bytes;
     bytes.extend_from_slice(big);
     const auto address = bytes.as_slice().as_raw_ptr();
     auto       exif    = Exif::from_bytes(rstd::move(bytes)).unwrap();

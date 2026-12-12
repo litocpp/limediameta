@@ -1,13 +1,13 @@
 #include <rstd/test/gtest.hpp>
-import limeta;
+import limediameta;
 
 using namespace rstd::prelude;
 using namespace rstd::literals;
 
 namespace
 {
-using limeta::GainMapMetadata;
-using limeta::Error;
+using limediameta::GainMapMetadata;
+using limediameta::Error;
 
 constexpr auto single_channel = "\x00\x00\x00\x00\x40\x00\x00\x00\x00\x00\x00\x00\x01\x00\x00\x00"
                                 "\x03\x00\x00\x00\x01\xff\xff\xff\xff\x00\x00\x00\x02\x00\x00\x00"

@@ -1,11 +1,11 @@
-module limeta;
+module limediameta;
 import :types;
 import :gain_map;
 
 using namespace rstd::prelude;
 using namespace rstd::literals;
 
-namespace limeta
+namespace limediameta
 {
 namespace
 {
@@ -86,4 +86,4 @@ auto GainMapMetadata::serialize(usize max_output_bytes, SharedAllocator allocato
     });
     return Ok(rstd::move(result));
 }
-} // namespace limeta
+} // namespace limediameta

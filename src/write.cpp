@@ -1,6 +1,6 @@
 module;
 #include <rstd/macro.hpp>
-module limeta;
+module limediameta;
 
 import :types;
 import :exif;
@@ -8,7 +8,7 @@ import :exif;
 using namespace rstd::prelude;
 using namespace rstd::literals;
 
-namespace limeta
+namespace limediameta
 {
 namespace
 {
@@ -202,4 +202,4 @@ auto Exif::without_field(usize           directory,
                          SharedAllocator allocator) const -> MetaResult<Bytes> {
     return rewrite(directory, tag, {}, max_output_bytes, rstd::move(allocator));
 }
-} // namespace limeta
+} // namespace limediameta

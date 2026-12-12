@@ -1,17 +1,17 @@
 [package]
-name = "limeta"
+name = "limediameta"
 version = "0.1.0"
 license = "MIT OR Apache-2.0"
 authors = ["hypengw <hypengwip@gmail.com>"]
 
 [lib]
-name = "limeta"
-module = "limeta"
-archive = "limeta"
+name = "limediameta"
+module = "limediameta"
+archive = "limediameta"
 sources = ["src/lib.cppm", "src/types.cppm", "src/exif.cppm", "src/exif.cpp", "src/write.cpp", "src/gain_map.cppm", "src/gain_map.cpp"]
 
 [[test]]
-name = "limeta-tests"
+name = "limediameta-tests"
 sources = ["tests/main.cpp", "tests/exif.cpp", "tests/write.cpp", "tests/gain_map.cpp"]
 
 [profile.base]

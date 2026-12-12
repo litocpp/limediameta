@@ -1,17 +1,17 @@
 #include <rstd/test/gtest.hpp>
-import limeta;
+import limediameta;
 
 using namespace rstd::prelude;
 using namespace rstd::literals;
 
 namespace
 {
-using limeta::ByteOrder;
-using limeta::Error;
-using limeta::Exif;
-using limeta::FieldValue;
-using limeta::Tag;
-using limeta::Type;
+using limediameta::ByteOrder;
+using limediameta::Error;
+using limediameta::Exif;
+using limediameta::FieldValue;
+using limediameta::Tag;
+using limediameta::Type;
 
 constexpr array<FieldValue, 3> model {
     FieldValue { 0x010f_u16, Type::Ascii, "Acme\0"_bytes },
@@ -98,7 +98,7 @@ TEST(ExifWriter, RejectsInvalidValuesUnboundedGrowthAndUnownedLinks) {
         Error::Unsupported);
     auto tiny = rstd::alloc::BudgetAllocator<>::try_make(1_usize).unwrap();
     EXPECT_TRUE(
-        exif.with_orientation(1_u16, usize::MAX, limeta::SharedAllocator::make(tiny.clone()))
+        exif.with_orientation(1_u16, usize::MAX, limediameta::SharedAllocator::make(tiny.clone()))
             .unwrap_err() == Error::Allocation);
     EXPECT_EQ(tiny.statistics().live_bytes, 0_usize);
 }
