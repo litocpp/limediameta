@@ -8,11 +8,11 @@ authors = ["hypengw <hypengwip@gmail.com>"]
 name = "limediameta"
 module = "limediameta"
 archive = "limediameta"
-sources = ["src/lib.cppm", "src/types.cppm", "src/exif.cppm", "src/exif.cpp", "src/write.cpp", "src/gain_map.cppm", "src/gain_map.cpp"]
+sources = ["src/lib.cppm", "src/types.cppm", "src/exif.cppm", "src/exif.cpp", "src/write.cpp", "src/gain_map.cppm", "src/gain_map.cpp", "src/metadata.cppm", "src/metadata.cpp"]
 
 [[test]]
 name = "limediameta-tests"
-sources = ["tests/main.cpp", "tests/exif.cpp", "tests/write.cpp", "tests/gain_map.cpp"]
+sources = ["tests/main.cpp", "tests/exif.cpp", "tests/write.cpp", "tests/gain_map.cpp", "tests/metadata.cpp"]
 
 [profile.base]
 safety = true
