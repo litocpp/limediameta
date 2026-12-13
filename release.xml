@@ -1,0 +1,9 @@
+<release version="0.1.0" date="2026-12-13">
+  <description>
+    <ul>
+      <li>Parse, edit and serialize Exif data while preserving unknown fields.</li>
+      <li>Read and write ISO 21496-1 gain map metadata.</li>
+      <li>Collect Exif, XMP, IPTC and gain map packets with a shared Metadata handle.</li>
+    </ul>
+  </description>
+</release>
